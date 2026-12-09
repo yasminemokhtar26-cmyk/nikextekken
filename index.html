@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>The Combo Drop: A Game for Nike</title>
+<title>The Bag Gauntlet: A Game for Nike</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: short, hard, confident, like a sneaker drop poster. Fighter energy, no fluff.
-   IDEA: an arena fight in fresh sneakers. Hit the combos, land the K.O., unlock Qabda's line "THE FIST KNOWS THE WAY".
-   PICTURE: a real ESS arena photo, darkened, with two silhouette fighters rim-lit on stage; volt sneakers glow.
-   COLOUR and TYPE: black, white, volt; red for the rival. Anton for headlines, Inter for text.
-   LAYOUT: one phone column: intro, 15-second fight with four big buttons, reveal, Qabda pitch with reply CTA. */
-:root{color-scheme:dark;--bg:#0a0a0a;--panel:#151515;--line:#2a2a2a;--txt:#f5f5f5;--mute:#a3a3a3;--volt:#d4ff00;--red:#ff3b30}
+   IDEA: a training gauntlet in fresh sneakers. Bags swing in from both sides: kick the orange ones, duck the heavy ones, unlock Qabda's line "THE FIST KNOWS THE WAY".
+   PICTURE: a real ESS arena photo, darkened, with two silhouette fighters rim-lit on stage; orange-soled sneakers glow.
+   COLOUR and TYPE: Qabda orange (#fe6c04), black and white; steel grey for the rival. Anton for headlines, Inter for text.
+   LAYOUT: one phone column: intro, 15-second round with three big buttons, reveal, Qabda page. */
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#151515;--line:#2a2a2a;--txt:#f5f5f5;--mute:#a3a3a3;--volt:#fe6c04;--red:#9aa0a6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
@@ -27,20 +27,20 @@ h1 span{color:var(--volt)}
 .how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
 .how div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font:800 11px Inter,sans-serif;color:var(--mute)}
 .how b{display:block;font-size:26px;line-height:1.2}
-.hero-intro{position:relative;border-radius:18px;overflow:hidden;margin:4px 0 8px;aspect-ratio:16/10;background:#111 url(img/ess-purple.jpg) center/cover}
+.hero-intro{position:relative;border-radius:18px;overflow:hidden;margin:4px 0 8px;aspect-ratio:16/10;background:url(https://fwz.gg/wp-content/uploads/html-page-publisher/qabda-27/img/play_stage.jpg) center/cover,#111 url(img/ess-purple.jpg) center/cover}
 .hero-intro::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,10,10,.9))}
 .hero-intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .clock{font:400 34px Anton,sans-serif;color:var(--volt);line-height:1}
 .line{min-height:52px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:center;font:400 clamp(20px,6.4vw,28px) Anton,sans-serif;letter-spacing:2px;color:var(--volt);white-space:nowrap;padding:4px 8px}
 .line .ghost{color:#3a3a3a}
-.arena{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000 url(img/ess-purple.jpg) center 30%/cover}
+.arena{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:url(https://fwz.gg/wp-content/uploads/html-page-publisher/qabda-27/img/play_stage.jpg) center 30%/cover,#000 url(img/ess-purple.jpg) center 30%/cover}
 .arena::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.35) 45%,rgba(0,0,0,.85));z-index:0}
 .arena canvas{position:relative;z-index:1;display:block;width:100%;aspect-ratio:5/4}
 .combo{display:flex;justify-content:center;gap:8px;margin:10px 0 8px;min-height:54px}
 .chip{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:var(--panel);border:2px solid var(--line);font-size:26px;position:relative;transition:transform .08s}
 .chip i{position:absolute;right:4px;bottom:1px;font:800 11px Inter,sans-serif;font-style:normal;color:var(--mute)}
-.chip.now{border-color:var(--volt);transform:scale(1.08);box-shadow:0 0 0 3px rgba(212,255,0,.15)}
+.chip.now{border-color:var(--volt);transform:scale(1.08);box-shadow:0 0 0 3px rgba(254,108,4,.15)}
 .chip.done{background:var(--volt);border-color:var(--volt);opacity:.9}
 .chip.done i{color:#000}
 .combo.miss{animation:shake .25s}
@@ -49,13 +49,18 @@ h1 span{color:var(--volt)}
 .pad button{min-height:66px;border-radius:14px;border:1px solid #333;background:linear-gradient(#1d1d1d,#111);display:flex;align-items:center;justify-content:center;gap:10px;font:800 14px Inter,sans-serif;letter-spacing:.5px}
 .pad button b{font-size:28px}
 .pad button:active,.pad button.hit{background:var(--volt);color:#000;border-color:var(--volt)}
+.pad3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.pad3 button{min-height:78px;border-radius:14px;border:1px solid #333;background:linear-gradient(#1d1d1d,#111);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 14px Inter,sans-serif;letter-spacing:.5px}
+.pad3 button b{font-size:26px;line-height:1}
+.pad3 button[data-a="L"] b{transform:scaleX(-1)}
+.pad3 button:active,.pad3 button.hit{background:var(--volt);color:#000;border-color:var(--volt)}
 .reveal{text-align:center;margin-top:16px}
 .reveal .big{white-space:nowrap;font:400 clamp(24px,7.6vw,34px)/1.1 Anton,sans-serif;color:var(--volt);letter-spacing:1px}
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--volt);color:#000;padding:8px 16px;border-radius:10px;font:400 18px Anton,sans-serif;letter-spacing:1px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:9;white-space:nowrap}
 .toast.on{opacity:1}
 /* Qabda page */
 .q{margin:-14px -14px -20px;padding-bottom:calc(24px + env(safe-area-inset-bottom));background:#0a0a0a}
-.qhero{position:relative;min-height:360px;background:#111 url(img/ess-final.jpg) center/cover;display:flex;align-items:flex-end}
+.qhero{position:relative;min-height:360px;background:url(https://fwz.gg/wp-content/uploads/html-page-publisher/qabda-27/img/crowdfists.jpg) center/cover,#111 url(img/ess-final.jpg) center/cover;display:flex;align-items:flex-end}
 .qhero::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(10,10,10,.97) 92%)}
 .qhero .in{position:relative;padding:calc(20px + env(safe-area-inset-top)) 16px 18px}
 .q h2{font:400 44px/.95 Anton,sans-serif;text-transform:uppercase;margin:8px 0 10px}
@@ -91,7 +96,7 @@ document.addEventListener('gesturestart', e => e.preventDefault(), {passive: fal
 {
 const LINE = 'THE FIST KNOWS THE WAY';
 const NEED = [...LINE].filter(c => c !== ' ').length;
-const PER_COMBO = 3, COMBO_LEN = 3, TIME = 15;
+const TIME = 15;
 const MOVES = {1: {ico: '👊', name: 'LEFT PUNCH', pose: 'jab'}, 2: {ico: '👊', name: 'RIGHT PUNCH', pose: 'cross'}, 3: {ico: '👟', name: 'LOW KICK', pose: 'low'}, 4: {ico: '👟', name: 'HIGH KICK', pose: 'high'}};
 const app = document.getElementById('app');
 const toast = t => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 650); };
@@ -106,6 +111,8 @@ const POSES = {
   low: {neck: [-.05, -.5], head: [-.04, -.63], eF: [.1, -.36], hF: [.18, -.48], eB: [-.04, -.3], hB: [.06, -.45], kF: [.24, .12], fF: [.5, .3], kB: [-.08, .25], fB: [-.14, .5]},
   high: {neck: [-.12, -.46], head: [-.16, -.58], eF: [.02, -.34], hF: [.1, -.46], eB: [-.16, -.26], hB: [-.08, -.4], kF: [.04, .25], fF: [.02, .5], kB: [.22, -.1], fB: [.5, -.3]},
   hit: {neck: [-.1, -.48], head: [-.16, -.58], eF: [.06, -.38], hF: [.06, -.54], eB: [-.04, -.3], hB: [0, -.5], kF: [.12, .25], fF: [.18, .5], kB: [-.12, .24], fB: [-.22, .5]},
+  duck: {neck: [.13, -.45], head: [.19, -.55], eF: [.24, -.36], hF: [.28, -.5], eB: [.14, -.3], hB: [.22, -.46], kF: [.2, .2], fF: [.2, .5], kB: [-.14, .22], fB: [-.24, .5]},
+  side: {neck: [-.14, -.44], head: [-.19, -.55], eF: [0, -.32], hF: [.08, -.45], eB: [-.18, -.24], hB: [-.1, -.38], kF: [.26, -.2], fF: [.54, -.3], kB: [.02, .25], fB: [.02, .5]},
   win: {neck: [0, -.5], head: [0, -.63], eF: [.12, -.66], hF: [.14, -.86], eB: [-.12, -.36], hB: [-.06, -.5], kF: [.1, .25], fF: [.14, .5], kB: [-.08, .25], fB: [-.14, .5]}
 };
 const lerpPose = (a, b, t) => { const o = {}; for (const k in a) o[k] = [a[k][0] + (b[k][0] - a[k][0]) * t, a[k][1] + (b[k][1] - a[k][1]) * t]; return o; };
@@ -125,7 +132,8 @@ function drawFighter(ctx, f, x, y, s, dir, now) {
   const bob = (f.pose === 'idle' ? Math.sin(now / 160 + f.bob) * .008 : 0);
   ctx.save(); ctx.translate(x, y); ctx.scale(dir * s, s);
   if (f.ko) { ctx.translate(0, .5); ctx.rotate(-f.ko * Math.PI / 2.1); ctx.translate(0, -.5); }
-  const J = k => [P[k][0], P[k][1] + (k[0] === 'f' || k[0] === 'k' ? 0 : bob)];
+  const d = f.drop || 0; if (d) ctx.translate(0, d);
+  const J = k => [P[k][0], P[k][1] + (k[0] === 'f' ? -d : k[0] === 'k' ? -d * .45 : bob)];
   const limb = (pts, w) => {
     // rim light
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -154,7 +162,7 @@ function drawFighter(ctx, f, x, y, s, dir, now) {
     ctx.lineJoin = "round"; ctx.lineWidth = .05;
     poly(-.012, -.008); ctx.strokeStyle = f.rim; ctx.stroke(); ctx.fillStyle = f.rim; ctx.fill();
     poly(0, 0); ctx.strokeStyle = f.color; ctx.stroke(); ctx.fillStyle = f.color; ctx.fill();
-    ctx.fillStyle = f.shoe === '#ffffff' ? '#d4ff00' : '#ff3b30'; ctx.globalAlpha = .9; ctx.fillRect(hip[0] - .09, hip[1] - .03, .18, .035); ctx.globalAlpha = 1; }
+    ctx.fillStyle = f.shoe === '#ffffff' ? '#fe6c04' : '#9aa0a6'; ctx.globalAlpha = .9; ctx.fillRect(hip[0] - .09, hip[1] - .03, .18, .035); ctx.globalAlpha = 1; }
   // head
   ctx.fillStyle = f.rim; ctx.beginPath(); ctx.arc(J('head')[0] - .012, J('head')[1] - .008, .072, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(J('head')[0], J('head')[1], .069, 0, Math.PI * 2); ctx.fill();
@@ -175,7 +183,7 @@ function stage(cv) {
 function floor(ctx, W, H, gy) {
   const g = ctx.createLinearGradient(0, gy, 0, H); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,.6)');
   ctx.fillStyle = g; ctx.fillRect(0, gy, W, H - gy);
-  ctx.strokeStyle = 'rgba(212,255,0,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+  ctx.strokeStyle = 'rgba(254,108,4,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1;
   for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(W / 2 + i * W * .05, gy); ctx.lineTo(W / 2 + i * W * .2, H); ctx.stroke(); }
   // spotlight
@@ -184,113 +192,133 @@ function floor(ctx, W, H, gy) {
 }
 function shadow(ctx, x, gy, s) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.ellipse(x, gy + 2, s * .22, s * .035, 0, 0, Math.PI * 2); ctx.fill(); }
 
+/* ---------- the bag gauntlet ---------- */
+// Orange bags swing in at body height: kick them. Heavy steel bags swing in at head height: duck them.
+function scene(cv, opts) {
+  const st = stage(cv); addEventListener('resize', st.size);
+  const me = fighter('#0b0b0b', '#ffffff', '#ffffff', '#fe6c04');
+  const G = {me, bags: [], sparks: [], trails: [], face: 1, duck: 0, duckHold: 0, stun: 0, shake: 0, flash: 0, spawn: .5, n: 0, hits: 0, hurt: 0, onHit: null, onHurt: null, auto: !!opts.auto, live: true};
+  const dims = () => { const W = st.W, H = st.H, gy = H * .88, s = H * .56; return {W, H, gy, s, cx: W / 2, hipY: gy - s * .5}; };
+  const burst = (x, y, col, n, sp = 1) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = (80 + Math.random() * 240) * sp; G.sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: .45, col}); } };
+  function spawn() {
+    const {W, s} = dims(); const side = Math.random() < .5 ? -1 : 1;
+    const heavy = G.n > 1 && Math.random() < .32; G.n++;
+    G.bags.push({side, heavy, x: W / 2 + side * (W / 2 + s * .25), v: (W * .5) / (1.25 + Math.random() * .35), sw: Math.random() * 6, dead: false, fly: null});
+  }
+  G.kick = side => {
+    if (G.stun > 0 || !G.live) return;
+    const {cx, s, hipY} = dims(); G.face = side; G.duckHold = 0;
+    setPose(me, G.n % 2 ? 'high' : 'side', .26); G.trails.push({t: .22, side});
+    // nearest bag in reach on that side
+    let best = null;
+    for (const b of G.bags) if (!b.fly && Math.sign(b.x - cx) === side) { const dx = Math.abs(b.x - cx); if (dx < s * .62 && (!best || dx < Math.abs(best.x - cx))) best = b; }
+    if (!best) return;
+    if (best.heavy) { G.stun = .45; G.shake = .8; G.hurt = 1; burst(best.x - side * s * .1, hipY - s * .62, '#ffffff', 10); setTimeout(() => setPose(me, 'hit', .3), 80); G.onHurt && G.onHurt('kick'); return; }
+    best.fly = {vx: side * (420 + Math.random() * 200), vy: -380, r: 0}; G.hits++; G.flash = 1; G.shake = .45;
+    burst(best.x, hipY - s * .3, '#fe6c04', 16, 1.1); G.onHit && G.onHit();
+  };
+  G.duckNow = () => { if (!G.live) return; G.duckHold = .55; setPose(me, 'duck', .55); };
+  let last = performance.now(), raf2 = 0;
+  function frame(now) {
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+    const {W, H, gy, s, cx, hipY} = dims(); const ctx = st.ctx;
+    me.t += dt / me.dur; G.stun = Math.max(0, G.stun - dt); G.shake = Math.max(0, G.shake - dt * 3); G.flash = Math.max(0, G.flash - dt * 3); G.hurt = Math.max(0, G.hurt - dt * 2.5);
+    G.duckHold = Math.max(0, G.duckHold - dt); const want = G.duckHold > 0 ? 1 : 0; G.duck += (want - G.duck) * Math.min(1, dt * 18); me.drop = G.duck * .17;
+    if (G.duckHold <= 0 && me.pose === 'duck') setPose(me, 'idle', .15);
+    if (G.live) { G.spawn -= dt; if (G.spawn <= 0) { spawn(); G.spawn = .62 + Math.random() * .3; } }
+    // autopilot for the intro
+    if (G.auto) for (const b of G.bags) if (!b.fly && !b.done) { const dx = Math.abs(b.x - cx);
+      if (!b.heavy && dx < s * .5) { b.done = true; G.kick(Math.sign(b.x - cx)); } else if (b.heavy && dx < s * .5) { b.done = true; G.duckNow(); } }
+    for (const b of G.bags) {
+      b.sw += dt * 5;
+      if (b.fly) { b.x += b.fly.vx * dt; b.fly.vy += 900 * dt; b.y = (b.y || 0) + b.fly.vy * dt; b.fly.r += dt * 8 * Math.sign(b.fly.vx); if (b.y > H) b.dead = true; continue; }
+      b.x -= b.side * b.v * dt;
+      if (Math.abs(b.x - cx) < s * .2) {
+        b.dead = true;
+        if (b.heavy && G.duck > .6) { b.x = cx; b.fly = {vx: -b.side * 300, vy: -60, r: 0}; b.dead = false; b.side = -b.side; b.passed = true; G.onHit && G.onHit('dodge'); }
+        else { G.shake = 1; G.hurt = 1; setPose(me, 'hit', .32); burst(cx, hipY - s * (b.heavy ? .62 : .3), b.heavy ? '#ffffff' : '#fe6c04', 10); G.onHurt && G.onHurt(b.heavy ? 'heavy' : 'bag'); }
+      }
+      if (b.x < -s || b.x > W + s) b.dead = true;
+    }
+    G.bags = G.bags.filter(b => !b.dead);
+    for (const p of G.sparks) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 600 * dt; p.t -= dt; } G.sparks = G.sparks.filter(p => p.t > 0);
+    for (const t of G.trails) t.t -= dt; G.trails = G.trails.filter(t => t.t > 0);
+    // draw
+    ctx.clearRect(0, 0, W, H); ctx.save(); if (G.shake) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 6 * G.shake);
+    floor(ctx, W, H, gy);
+    // rail
+    const ry = hipY - s * 1.02; ctx.fillStyle = '#1a1a1a'; ctx.fillRect(0, ry - 4, W, 8); ctx.fillStyle = 'rgba(254,108,4,.6)'; ctx.fillRect(0, ry + 3, W, 2);
+    shadow(ctx, cx, gy, s);
+    for (const b of G.bags) drawBag(ctx, b, ry, hipY, s);
+    for (const t of G.trails) { ctx.strokeStyle = `rgba(254,108,4,${t.t * 3})`; ctx.lineWidth = s * .05; ctx.lineCap = 'round'; ctx.beginPath();
+      ctx.arc(cx, hipY - s * .1, s * .42, t.side > 0 ? -Math.PI * .4 : Math.PI * 1.05, t.side > 0 ? Math.PI * .05 : Math.PI * 1.4); ctx.stroke(); }
+    drawFighter(ctx, me, cx, hipY, s, G.face, now);
+    for (const p of G.sparks) { ctx.globalAlpha = Math.min(1, p.t * 3); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = 1;
+    if (G.flash) { ctx.fillStyle = `rgba(254,108,4,${G.flash * .1})`; ctx.fillRect(0, 0, W, H); }
+    if (G.hurt) { ctx.fillStyle = `rgba(255,255,255,${G.hurt * .12})`; ctx.fillRect(0, 0, W, H); }
+    opts.overlay && opts.overlay(ctx, W, H);
+    ctx.restore();
+    raf2 = requestAnimationFrame(frame); raf = raf2;
+  }
+  raf = requestAnimationFrame(frame);
+  return G;
+}
+function drawBag(ctx, b, ry, hipY, s) {
+  const by = b.heavy ? hipY - s * .66 : hipY - s * .3, h = b.heavy ? s * .3 : s * .42, w = b.heavy ? s * .2 : s * .22;
+  const ang = b.fly ? b.fly.r : Math.sin(b.sw) * .08 + b.side * .1;
+  ctx.save(); ctx.translate(b.x, (b.y || 0) + by);
+  if (!b.fly) { ctx.strokeStyle = '#777'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(0, -h / 2); ctx.lineTo(Math.sin(-ang) * 6, ry - by); ctx.stroke(); ctx.setLineDash([]); }
+  ctx.rotate(ang);
+  const g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+  if (b.heavy) { g.addColorStop(0, '#1b1b1b'); g.addColorStop(.35, '#5d6268'); g.addColorStop(.55, '#2c2f33'); g.addColorStop(1, '#0d0d0d'); }
+  else { g.addColorStop(0, '#9c3d00'); g.addColorStop(.3, '#ff8a2a'); g.addColorStop(.5, '#fe6c04'); g.addColorStop(1, '#6e2a00'); }
+  ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w * .45); ctx.fill();
+  ctx.fillStyle = b.heavy ? '#0a0a0a' : '#1a1a1a'; ctx.fillRect(-w / 2, -h / 2 + h * .12, w, h * .07); ctx.fillRect(-w / 2, h / 2 - h * .19, w, h * .07);
+  ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(-w * .28, -h * .32, w * .08, h * .6);
+  if (b.heavy) { ctx.fillStyle = '#fe6c04'; ctx.font = `400 ${Math.round(w * .55)}px Anton,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', 0, 2); }
+  ctx.restore();
+}
+
 /* ---------- intro ---------- */
 function intro() {
   cancelAnimationFrame(raf);
   app.innerHTML = `<div class="k">A ${TIME}-SECOND GAME, MADE FOR NIKE · FROM YASMINE AT FWZ</div>
-  <h1>The combo<br><span>drop</span></h1>
+  <h1>The bag<br><span>gauntlet</span></h1>
   <div class="hero-intro"><canvas id="iv"></canvas></div>
-  <p>Fresh sneakers. One arena. One rival. Hit the combos before the clock runs out and unlock the line every fighter lives by.</p>
-  <div class="how">${[1, 2, 3, 4].map(k => `<div><b>${MOVES[k].ico}</b>${MOVES[k].name}</div>`).join('')}</div>
+  <p>Fresh sneakers, one arena, bags swinging in from both sides. Kick the orange ones. Duck the heavy ones. Unlock the line every fighter lives by.</p>
+  <div class="how"><div><b>👟</b>KICK LEFT</div><div><b>🟠</b>KICK THESE</div><div><b>⬇️</b>DUCK THE HEAVY ONES</div><div><b>👟</b>KICK RIGHT</div></div>
   <button class="btn" id="go">Step into the ring</button>`;
   document.getElementById('go').onclick = play;
-  const st = stage(document.getElementById('iv'));
-  const a = fighter('#0b0b0b', '#ffffff', '#ffffff', '#d4ff00'), b = fighter('#0b0b0b', '#ff3b30', '#2a2a2a', '#ff3b30');
-  const seq = ['jab', 'cross', 'high', 'low']; let i = 0, tNext = .7, last = performance.now();
-  const loop = now => {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    for (const f of [a, b]) f.t += dt / f.dur;
-    tNext -= dt; if (tNext <= 0) { setPose(a, seq[i++ % 4], .32); setTimeout(() => setPose(b, 'hit', .3), 90); tNext = .8; }
-    const {ctx, W, H} = st; ctx.clearRect(0, 0, W, H);
-    const gy = H * .86, s = H * .62;
-    floor(ctx, W, H, gy); shadow(ctx, W * .38, gy, s); shadow(ctx, W * .64, gy, s);
-    drawFighter(ctx, b, W * .64, gy - s * .5, s, -1, now); drawFighter(ctx, a, W * .38, gy - s * .5, s, 1, now);
-    raf = requestAnimationFrame(loop);
-  };
-  raf = requestAnimationFrame(loop);
+  scene(document.getElementById('iv'), {auto: true});
 }
 
-/* ---------- the fight ---------- */
+/* ---------- the round ---------- */
 function play() {
   cancelAnimationFrame(raf);
-  app.innerHTML = `<div class="hud"><span class="k">THE COMBO DROP</span><span class="clock" id="clk">${TIME}</span></div>
+  app.innerHTML = `<div class="hud"><span class="k">THE BAG GAUNTLET</span><span class="clock" id="clk">${TIME}</span></div>
   <div class="line" id="ln"></div>
-  <div class="arena"><canvas id="cv" aria-label="The fight"></canvas></div>
-  <div class="combo" id="cb" aria-live="polite"></div>
-  <div class="pad">${[1, 2, 3, 4].map(k => `<button data-k="${k}" aria-label="${MOVES[k].name}"><b>${MOVES[k].ico}</b>${MOVES[k].name}</button>`).join('')}</div>`;
-  const st = stage(document.getElementById('cv')); addEventListener('resize', st.size);
-  const me = fighter('#0b0b0b', '#ffffff', '#ffffff', '#d4ff00'), rv = fighter('#0b0b0b', '#ff3b30', '#2a2a2a', '#ff3b30');
-  let got = 0, left = TIME, over = false, combo = [], pos = 0, hp = 1, shake = 0, flash = 0, combos = 0;
-  const sparks = [], trails = [];
-  const newCombo = () => { combo = Array.from({length: COMBO_LEN}, () => 1 + Math.floor(Math.random() * 4)); pos = 0; drawCombo(); };
-  const drawCombo = () => { document.getElementById('cb').innerHTML = combo.map((k, i) => `<div class="chip ${i < pos ? 'done' : i === pos ? 'now' : ''}">${MOVES[k].ico}<i>${MOVES[k].name.split(' ')[0][0]}${MOVES[k].name.includes('KICK') ? 'K' : 'P'}</i></div>`).join(''); };
+  <div class="arena"><canvas id="cv" aria-label="The arena"></canvas></div>
+  <div class="pad3"><button data-a="L" aria-label="Kick left"><b>👟</b>◀ KICK</button><button data-a="D" aria-label="Duck"><b>⬇️</b>DUCK</button><button data-a="R" aria-label="Kick right"><b>👟</b>KICK ▶</button></div>`;
+  let got = 0, left = TIME, over = false, streak = 0;
   const drawLine = () => { let n = 0, out = '', rest = '';
     for (const c of LINE) { if (c === ' ') { (n < got ? out += ' ' : rest += ' '); continue; } if (n < got) out += c; else rest += '•'; n++; }
     document.getElementById('ln').innerHTML = `<span>${out}</span><span class="ghost">${rest}</span>`; };
-  drawLine(); newCombo();
-  const burst = (x, y, col, n, sp = 1) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = (80 + Math.random() * 220) * sp; sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, t: .4, col}); } };
-  function press(k, btn) {
-    if (over) return;
-    if (btn) { btn.classList.add('hit'); setTimeout(() => btn.classList.remove('hit'), 90); }
-    const {W, H} = st, gy = H * .86, s = H * .52;
-    if (k === combo[pos]) {
-      setPose(me, MOVES[k].pose, .26);
-      const kick = k >= 3;
-      if (kick) trails.push({t: .25, hi: k === 4});
-      setTimeout(() => { if (over && hp <= 0) return; setPose(rv, 'hit', .28); const hy = k === 3 ? gy - s * .25 : k === 4 ? gy - s * .78 : gy - s * .97;
-        burst(W * .6, hy, kick ? '#d4ff00' : '#fff', 10); shake = .5; }, 60);
-      pos++; drawCombo();
-      if (pos >= combo.length) {
-        combos++; got = Math.min(NEED, got + PER_COMBO); hp = Math.max(0, 1 - got / NEED); drawLine();
-        toast(['COMBO!', 'CLEAN!', 'NO MERCY', 'TOO FRESH', 'LACED.'][combos % 5]); flash = 1;
-        if (got >= NEED) { finish(true); return; }
-        setTimeout(newCombo, 160);
-      }
-    } else {
-      pos = 0; drawCombo(); const cb = document.getElementById('cb'); cb.classList.remove('miss'); void cb.offsetWidth; cb.classList.add('miss');
-      setPose(rv, 'cross', .26); setTimeout(() => { setPose(me, 'hit', .28); burst(W * .42, gy - s * .97, '#ff3b30', 8); shake = .7; }, 60);
-      toast('BLOCKED. AGAIN.');
-    }
-  }
-  document.querySelectorAll('.pad button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); press(+b.dataset.k, b); }));
-  addEventListener('keydown', function kd(e) { if (!document.getElementById('cv')) return removeEventListener('keydown', kd); if ('1234'.includes(e.key)) press(+e.key, document.querySelector(`.pad button[data-k="${e.key}"]`)); });
-
-  let last = performance.now();
-  function frame(now) {
-    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
-    for (const f of [me, rv]) f.t += dt / f.dur;
-    if (!over) { left -= dt; document.getElementById('clk').textContent = Math.max(0, Math.ceil(left)); if (left <= 0) finish(false); }
-    if (over && rv.ko < 1 && hp <= 0) rv.ko = Math.min(1, rv.ko + dt * 3);
-    shake = Math.max(0, shake - dt * 3); flash = Math.max(0, flash - dt * 3);
-    for (const p of sparks) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.t -= dt; }
-    for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].t <= 0) sparks.splice(i, 1);
-    for (const t of trails) t.t -= dt; for (let i = trails.length - 1; i >= 0; i--) if (trails[i].t <= 0) trails.splice(i, 1);
-    const {ctx, W, H} = st; const gy = H * .86, s = H * .52;
-    ctx.clearRect(0, 0, W, H); ctx.save(); if (shake) ctx.translate((Math.random() - .5) * 8 * shake, (Math.random() - .5) * 6 * shake);
-    floor(ctx, W, H, gy);
-    // health bars
-    const bar = (x, w, v, col, right) => { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, 12, w, 12); ctx.fillStyle = col; const vw = w * v; ctx.fillRect(right ? x + w - vw : x, 12, vw, 12); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.strokeRect(x, 12, w, 12); };
-    bar(12, W * .4, 1, '#d4ff00', false); bar(W - 12 - W * .4, W * .4, hp, '#ff3b30', true);
-    ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.round(W * .03)}px Inter,sans-serif`; ctx.textAlign = 'left'; ctx.fillText('YOU', 12, 40); ctx.textAlign = 'right'; ctx.fillText('RIVAL', W - 12, 40);
-    shadow(ctx, W * .4, gy, s); shadow(ctx, W * .62, gy, s);
-    for (const t of trails) { ctx.strokeStyle = `rgba(212,255,0,${t.t * 2.4})`; ctx.lineWidth = s * .05; ctx.lineCap = 'round'; ctx.beginPath();
-      if (t.hi) ctx.arc(W * .4, gy - s * .45, s * .42, -Math.PI * .45, Math.PI * .05); else ctx.arc(W * .4, gy - s * .2, s * .36, -Math.PI * .05, Math.PI * .25); ctx.stroke(); }
-    drawFighter(ctx, rv, W * .62, gy - s * .5, s, -1, now);
-    drawFighter(ctx, me, W * .4, gy - s * .5, s, 1, now);
-    for (const p of sparks) { ctx.globalAlpha = Math.min(1, p.t * 3); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = 1;
-    if (flash) { ctx.fillStyle = `rgba(212,255,0,${flash * .12})`; ctx.fillRect(0, 0, W, H); }
-    if (over && hp <= 0) { ctx.fillStyle = '#d4ff00'; ctx.font = `400 ${Math.round(W * .16)}px Anton,sans-serif`; ctx.textAlign = 'center'; ctx.fillText('K.O.', W * .7, H * .4); }
-    ctx.restore();
-    raf = requestAnimationFrame(frame);
-  }
-  raf = requestAnimationFrame(frame);
-
+  drawLine();
+  const G = scene(document.getElementById('cv'), {overlay: (ctx, W, H) => {
+    if (over) { ctx.fillStyle = '#fe6c04'; ctx.font = `400 ${Math.round(W * .11)}px Anton,sans-serif`; ctx.textAlign = 'right'; ctx.fillText('ROUND!', W - 16, H * .2); }
+  }});
+  const t0 = performance.now();
+  const tick = setInterval(() => { if (over) return clearInterval(tick); left = TIME - (performance.now() - t0) / 1000; document.getElementById('clk').textContent = Math.max(0, Math.ceil(left)); if (left <= 0) finish(false); }, 100);
+  G.onHit = kind => { streak++; got = Math.min(NEED, got + (kind === 'dodge' ? 1 : 2)); drawLine(); toast(kind === 'dodge' ? 'SLIPPED IT' : ['CLEAN!', 'TOO FRESH', 'LACED.', 'NO MERCY', 'BANG!'][streak % 5]); if (got >= NEED) finish(true); };
+  G.onHurt = kind => { streak = 0; toast(kind === 'kick' ? 'THAT ONE’S STEEL. DUCK IT.' : kind === 'heavy' ? 'DUCK!' : 'TOO SLOW'); };
+  const act = a => { if (over) return; if (a === 'D') G.duckNow(); else G.kick(a === 'L' ? -1 : 1); };
+  document.querySelectorAll('.pad3 button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90); act(b.dataset.a); }));
+  addEventListener('keydown', function kd(e) { if (!document.getElementById('cv')) return removeEventListener('keydown', kd); const m = {ArrowLeft: 'L', ArrowRight: 'R', ArrowDown: 'D', a: 'L', d: 'R', s: 'D'}[e.key]; if (m) { e.preventDefault(); act(m); } });
   function finish(won) {
-    over = true; got = NEED; hp = 0; drawLine(); setPose(me, 'win', .4); setPose(rv, 'hit', .2);
-    document.querySelectorAll('.pad button').forEach(b => b.disabled = true);
-    document.getElementById('cb').innerHTML = '';
+    if (over) return; over = true; G.live = false; got = NEED; drawLine(); G.bags.length = 0; setPose(G.me, 'win', .4); G.duckHold = 0;
+    document.querySelectorAll('.pad3 button').forEach(b => b.disabled = true);
     setTimeout(() => {
-      app.querySelector('.pad').insertAdjacentHTML('afterend', `<div class="reveal"><div class="k">${won ? 'K.O. IN ' + Math.round(TIME - left) + ' SECONDS · ' + combos + ' COMBOS' : 'TIME! THE ROUND IS YOURS ANYWAY'}</div>
+      app.querySelector('.pad3').insertAdjacentHTML('afterend', `<div class="reveal"><div class="k">${won ? 'CLEARED IN ' + Math.round(TIME - Math.max(0, left)) + ' SECONDS · ' + G.hits + ' BAGS DOWN' : 'TIME! ' + G.hits + ' BAGS DOWN'}</div>
       <div class="big">${LINE}</div><p class="muted" style="margin:6px 0 0">That's the line every Qabda fighter lives by. Now meet them.</p>
       <button class="btn" id="nx">Meet Qabda</button></div>`);
       document.getElementById('nx').onclick = qabda;
@@ -302,10 +330,11 @@ function play() {
 /* ---------- Qabda pitch ---------- */
 function qabda() {
   cancelAnimationFrame(raf);
-  const pics = ['img/ess-final.jpg', 'img/ess_champs.jpg', 'img/ess-win.jpg', 'img/ess_crowd.jpg', 'img/ess-stage.jpg', 'img/ess_fans.jpg', 'img/ess-hall.jpg'];
+  const Q = 'https://fwz.gg/wp-content/uploads/html-page-publisher/qabda-27/img/';
+  const pics = ['play_stage.jpg', 'champion.jpg', 'cheer.jpg', 'play_champ.jpg', 'crowd1.jpg', 'foamfist.jpg', 'crowdfists.jpg'].map(f => Q + f);
   app.innerHTML = `<div class="q">
   <div class="qhero"><div class="in">
-   <div class="k">QABDA · BY FWZ</div>
+   <img src="img/qabda-logo.png" alt="Qabda" style="height:34px;display:block;margin-bottom:6px">
    <h2>The fist knows the way.<br><span>So do your sneakers.</span></h2>
    <p style="margin:0;color:#d4d4d4">Qabda is MENA's first fighting games initiative of its kind, built for everyone from casual gamers to professional players. Tekken 8 is one of its six titles.</p>
   </div></div>
@@ -313,23 +342,18 @@ function qabda() {
    <h3>Season 1 · 2026</h3>
    <div class="qstats">
     <div class="qstat"><b>860+</b><span>tournament players</span></div>
-    <div class="qstat"><b>1K+</b><span>at the finale</span></div>
+    <div class="qstat"><b>1,000+</b><span>attendees on finals day</span></div>
     <div class="qstat"><b>6.2M+</b><span>views</span></div>
-    <div class="qstat"><b>12</b><span>tour stops in 4 months</span></div>
+    <div class="qstat"><b>30K+</b><span>footfall across 12 qualifier stops</span></div>
    </div>
    <div class="tags"><span class="hot">Tekken 8</span><span>Street Fighter 6</span><span>Mortal Kombat 1</span><span>2XKO</span><span>Fatal Fury</span><span>Brawlhalla Mobile</span></div>
    <div class="s2"><b>Season 2 · 2027.</b> Online qualifiers across Egypt, KSA and UAE. The winners meet at an offline finale in Egypt.</div>
   </div>
-  <h3 class="p" style="margin-bottom:8px">Inside FWZ's arenas</h3>
-  <div class="strip" aria-label="Photos from FWZ events">${pics.map(p => `<img src="${p}" alt="An FWZ event" loading="lazy" onerror="this.remove()">`).join('')}</div>
+  <h3 class="p" style="margin-bottom:8px">Qabda 2026</h3>
+  <div class="strip" aria-label="Photos from Qabda 2026">${pics.map(p => `<img src="${p}" alt="Qabda 2026" loading="lazy" onerror="this.remove()">`).join('')}</div>
   <div class="p">
-   <h3>Three ways Nike can step into the ring</h3>
-   <div class="idea"><b>Dress the fighters.</b> Players and casters in Nike, on stage and on stream.</div>
-   <div class="idea"><b>Own the arena.</b> A Nike arena for the Season 2 finale, the real-life version of the one in Tekken 8.</div>
-   <div class="idea"><b>Drop it at the finale.</b> A sneaker moment for the fans who showed up.</div>
-   <div class="cta"><div style="font:800 12px Inter,sans-serif;letter-spacing:1px">YOUR MOVE</div><b>Reply "FIST" to my email and I'll send you the full Qabda 2027 plan for Nike.</b></div>
    <div class="sig"><b>Yasmine Mokhtar</b>, Business Development Manager, FWZ<br>yasmine.mokhtar@fwz.gg <button class="copy" id="cp">Copy email</button></div>
-   <p class="note">Photos from FWZ events. Figures from Qabda Season 1 (2026).</p>
+   <p class="note">Photos and figures from Qabda 2026.</p>
   </div></div>`;
   document.getElementById('cp').onclick = async () => { try { await navigator.clipboard.writeText('yasmine.mokhtar@fwz.gg'); toast('EMAIL COPIED'); } catch (e) { toast('yasmine.mokhtar@fwz.gg'); } };
   scrollTo(0, 0);
