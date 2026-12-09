@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>The Combo Drop: A Game for Nike</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: short, hard, confident, like a sneaker drop poster. Fighter energy, no fluff.
+   IDEA: an arena fight in fresh sneakers. Hit the combos, land the K.O., unlock Qabda's line "THE FIST KNOWS THE WAY".
+   PICTURE: a real ESS arena photo, darkened, with two silhouette fighters rim-lit on stage; volt sneakers glow.
+   COLOUR and TYPE: black, white, volt; red for the rival. Anton for headlines, Inter for text.
+   LAYOUT: one phone column: intro, 15-second fight with four big buttons, reveal, Qabda pitch with reply CTA. */
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#151515;--line:#2a2a2a;--txt:#f5f5f5;--mute:#a3a3a3;--volt:#d4ff00;--red:#ff3b30}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+.app{max-width:460px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column}
+.k{font:800 12px Inter,sans-serif;color:var(--volt);letter-spacing:1px}
+h1{font:400 clamp(52px,16vw,74px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;margin:10px 0 12px;letter-spacing:.5px}
+h1 span{color:var(--volt)}
+.muted{color:var(--mute)}
+.btn{display:block;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:14px;background:var(--volt);color:#000;font:400 22px Anton,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font:800 11px Inter,sans-serif;color:var(--mute)}
+.how b{display:block;font-size:26px;line-height:1.2}
+.hero-intro{position:relative;border-radius:18px;overflow:hidden;margin:4px 0 8px;aspect-ratio:16/10;background:#111 url(img/ess-purple.jpg) center/cover}
+.hero-intro::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,10,10,.9))}
+.hero-intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.clock{font:400 34px Anton,sans-serif;color:var(--volt);line-height:1}
+.line{min-height:52px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:center;font:400 clamp(20px,6.4vw,28px) Anton,sans-serif;letter-spacing:2px;color:var(--volt);white-space:nowrap;padding:4px 8px}
+.line .ghost{color:#3a3a3a}
+.arena{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000 url(img/ess-purple.jpg) center 30%/cover}
+.arena::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.35) 45%,rgba(0,0,0,.85));z-index:0}
+.arena canvas{position:relative;z-index:1;display:block;width:100%;aspect-ratio:5/4}
+.combo{display:flex;justify-content:center;gap:8px;margin:10px 0 8px;min-height:54px}
+.chip{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:var(--panel);border:2px solid var(--line);font-size:26px;position:relative;transition:transform .08s}
+.chip i{position:absolute;right:4px;bottom:1px;font:800 11px Inter,sans-serif;font-style:normal;color:var(--mute)}
+.chip.now{border-color:var(--volt);transform:scale(1.08);box-shadow:0 0 0 3px rgba(212,255,0,.15)}
+.chip.done{background:var(--volt);border-color:var(--volt);opacity:.9}
+.chip.done i{color:#000}
+.combo.miss{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pad button{min-height:66px;border-radius:14px;border:1px solid #333;background:linear-gradient(#1d1d1d,#111);display:flex;align-items:center;justify-content:center;gap:10px;font:800 14px Inter,sans-serif;letter-spacing:.5px}
+.pad button b{font-size:28px}
+.pad button:active,.pad button.hit{background:var(--volt);color:#000;border-color:var(--volt)}
+.reveal{text-align:center;margin-top:16px}
+.reveal .big{white-space:nowrap;font:400 clamp(24px,7.6vw,34px)/1.1 Anton,sans-serif;color:var(--volt);letter-spacing:1px}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--volt);color:#000;padding:8px 16px;border-radius:10px;font:400 18px Anton,sans-serif;letter-spacing:1px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:1}
+/* Qabda page */
+.q{margin:-14px -14px -20px;padding-bottom:calc(24px + env(safe-area-inset-bottom));background:#0a0a0a}
+.qhero{position:relative;min-height:360px;background:#111 url(img/ess-final.jpg) center/cover;display:flex;align-items:flex-end}
+.qhero::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(10,10,10,.97) 92%)}
+.qhero .in{position:relative;padding:calc(20px + env(safe-area-inset-top)) 16px 18px}
+.q h2{font:400 44px/.95 Anton,sans-serif;text-transform:uppercase;margin:8px 0 10px}
+.q h2 span{color:var(--volt)}
+.q h3{font:400 26px/1 Anton,sans-serif;text-transform:uppercase;margin:24px 0 10px;letter-spacing:.5px}
+.q .p{padding:0 16px}
+.qstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.qstat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.qstat b{display:block;font:400 34px/1.05 Anton,sans-serif;color:var(--volt)}
+.qstat span{font-size:13px;color:#bdbdbd}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid #333;border-radius:99px;padding:5px 11px;font:800 12.5px Inter,sans-serif}
+.tags span.hot{background:var(--volt);color:#000;border-color:var(--volt)}
+.s2{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.s2 b{color:var(--volt)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px}
+.strip img{flex:none;width:72%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:#151515}
+.idea{background:var(--panel);border-left:3px solid var(--volt);border-radius:10px;padding:12px 14px;margin:8px 0}
+.idea b{color:var(--volt)}
+.cta{background:var(--volt);color:#000;border-radius:14px;padding:16px;margin:18px 0 0}
+.cta b{font:400 25px/1.1 Anton,sans-serif;display:block;text-transform:uppercase}
+.sig{margin-top:14px;font-size:14px;color:#bdbdbd}.sig b{color:#fff}
+.copy{background:transparent;border:1px solid #333;border-radius:8px;padding:6px 12px;font-size:13px;margin-left:6px}
+.note{font-size:12px;color:#777;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+document.addEventListener('dblclick', e => e.preventDefault(), {passive: false});
+document.addEventListener('gesturestart', e => e.preventDefault(), {passive: false});
+{
+const LINE = 'THE FIST KNOWS THE WAY';
+const NEED = [...LINE].filter(c => c !== ' ').length;
+const PER_COMBO = 3, COMBO_LEN = 3, TIME = 15;
+const MOVES = {1: {ico: '👊', name: 'LEFT PUNCH', pose: 'jab'}, 2: {ico: '👊', name: 'RIGHT PUNCH', pose: 'cross'}, 3: {ico: '👟', name: 'LOW KICK', pose: 'low'}, 4: {ico: '👟', name: 'HIGH KICK', pose: 'high'}};
+const app = document.getElementById('app');
+const toast = t => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 650); };
+let raf = 0;
+
+/* ---------- silhouette fighters ---------- */
+// joint positions in fighter units (hip at 0,0; y down; facing right). Height ~1.
+const POSES = {
+  idle: {neck: [.03, -.5], head: [.05, -.63], eF: [.17, -.36], hF: [.24, -.49], eB: [.07, -.3], hB: [.16, -.45], kF: [.14, .24], fF: [.19, .5], kB: [-.1, .24], fB: [-.2, .5]},
+  jab: {neck: [.07, -.5], head: [.1, -.62], eF: [.27, -.45], hF: [.46, -.47], eB: [.07, -.31], hB: [.16, -.46], kF: [.17, .23], fF: [.24, .5], kB: [-.1, .24], fB: [-.22, .5]},
+  cross: {neck: [.1, -.49], head: [.13, -.61], eF: [.13, -.34], hF: [.18, -.49], eB: [.26, -.43], hB: [.47, -.46], kF: [.16, .24], fF: [.22, .5], kB: [-.06, .25], fB: [-.12, .5]},
+  low: {neck: [-.05, -.5], head: [-.04, -.63], eF: [.1, -.36], hF: [.18, -.48], eB: [-.04, -.3], hB: [.06, -.45], kF: [.24, .12], fF: [.5, .3], kB: [-.08, .25], fB: [-.14, .5]},
+  high: {neck: [-.12, -.46], head: [-.16, -.58], eF: [.02, -.34], hF: [.1, -.46], eB: [-.16, -.26], hB: [-.08, -.4], kF: [.04, .25], fF: [.02, .5], kB: [.22, -.1], fB: [.5, -.3]},
+  hit: {neck: [-.1, -.48], head: [-.16, -.58], eF: [.06, -.38], hF: [.06, -.54], eB: [-.04, -.3], hB: [0, -.5], kF: [.12, .25], fF: [.18, .5], kB: [-.12, .24], fB: [-.22, .5]},
+  win: {neck: [0, -.5], head: [0, -.63], eF: [.12, -.66], hF: [.14, -.86], eB: [-.12, -.36], hB: [-.06, -.5], kF: [.1, .25], fF: [.14, .5], kB: [-.08, .25], fB: [-.14, .5]}
+};
+const lerpPose = (a, b, t) => { const o = {}; for (const k in a) o[k] = [a[k][0] + (b[k][0] - a[k][0]) * t, a[k][1] + (b[k][1] - a[k][1]) * t]; return o; };
+function fighter(color, rim, shoe, sole) { return {pose: 'idle', from: 'idle', t: 1, dur: .2, color, rim, shoe, sole, ko: 0, bob: Math.random() * 6}; }
+function setPose(f, p, dur = .2) { f.from = curPoseName(f); f.fromP = curPose(f); f.pose = p; f.t = 0; f.dur = dur; }
+const curPoseName = f => f.pose;
+function curPose(f) {
+  const target = POSES[f.pose];
+  // attack poses spring back to idle
+  const back = f.pose !== 'idle' && f.pose !== 'win' && f.t > .55;
+  const src = f.fromP || POSES.idle;
+  if (back) return lerpPose(target, POSES.idle, Math.min(1, (f.t - .55) / .45));
+  return lerpPose(src, target, Math.min(1, f.t / .35));
+}
+function drawFighter(ctx, f, x, y, s, dir, now) {
+  const P = curPose(f);
+  const bob = (f.pose === 'idle' ? Math.sin(now / 160 + f.bob) * .008 : 0);
+  ctx.save(); ctx.translate(x, y); ctx.scale(dir * s, s);
+  if (f.ko) { ctx.translate(0, .5); ctx.rotate(-f.ko * Math.PI / 2.1); ctx.translate(0, -.5); }
+  const J = k => [P[k][0], P[k][1] + (k[0] === 'f' || k[0] === 'k' ? 0 : bob)];
+  const limb = (pts, w) => {
+    // rim light
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = f.rim; ctx.lineWidth = w + .03; ctx.globalAlpha = .9;
+    ctx.beginPath(); ctx.moveTo(pts[0][0] - .012, pts[0][1] - .008); for (const p of pts.slice(1)) ctx.lineTo(p[0] - .012, p[1] - .008); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.strokeStyle = f.color; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]); ctx.stroke();
+  };
+  const hip = [0, bob];
+  const shoe = (k, foot) => {
+    const a = Math.atan2(foot[1] - k[1], foot[0] - k[0]) - Math.PI / 2;
+    ctx.save(); ctx.translate(foot[0], foot[1]); ctx.rotate(a);
+    ctx.shadowColor = f.sole; ctx.shadowBlur = .06;
+    ctx.fillStyle = f.shoe; ctx.beginPath(); ctx.roundRect(-.045, -.035, .15, .06, .03); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = f.sole; ctx.fillRect(-.05, .018, .16, .022);
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(.02, -.03, .012, .045); ctx.fillRect(.045, -.03, .012, .045);
+    ctx.restore();
+  };
+  // back limbs
+  limb([J('neck'), J('eB'), J('hB')], .075);
+  limb([hip, J('kB'), J('fB')], .1); shoe(J('kB'), J('fB'));
+  // torso: tapered, with shoulders
+  { const n = J('neck'), dx = n[0] - hip[0], dy = n[1] - hip[1], L = Math.hypot(dx, dy), px = -dy / L, py = dx / L;
+    const sh = .105, wa = .07, pts = [[n[0] + px * sh, n[1] + py * sh], [n[0] - px * sh, n[1] - py * sh], [hip[0] - px * wa, hip[1] - py * wa], [hip[0] + px * wa, hip[1] + py * wa]];
+    const poly = (ox, oy) => { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0] + ox, q[1] + oy) : ctx.moveTo(q[0] + ox, q[1] + oy)); ctx.closePath(); };
+    ctx.lineJoin = "round"; ctx.lineWidth = .05;
+    poly(-.012, -.008); ctx.strokeStyle = f.rim; ctx.stroke(); ctx.fillStyle = f.rim; ctx.fill();
+    poly(0, 0); ctx.strokeStyle = f.color; ctx.stroke(); ctx.fillStyle = f.color; ctx.fill();
+    ctx.fillStyle = f.shoe === '#ffffff' ? '#d4ff00' : '#ff3b30'; ctx.globalAlpha = .9; ctx.fillRect(hip[0] - .09, hip[1] - .03, .18, .035); ctx.globalAlpha = 1; }
+  // head
+  ctx.fillStyle = f.rim; ctx.beginPath(); ctx.arc(J('head')[0] - .012, J('head')[1] - .008, .072, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(J('head')[0], J('head')[1], .069, 0, Math.PI * 2); ctx.fill();
+  // front limbs
+  limb([hip, J('kF'), J('fF')], .1); shoe(J('kF'), J('fF'));
+  limb([J('neck'), J('eF'), J('hF')], .08);
+  // gloves
+  for (const h of ['hF', 'hB']) { ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(J(h)[0], J(h)[1], .045, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = f.rim; ctx.lineWidth = .012; ctx.stroke(); }
+  ctx.restore();
+}
+
+function stage(cv) {
+  const ctx = cv.getContext('2d'); const dpr = Math.min(2, devicePixelRatio || 1);
+  const o = {ctx, W: 0, H: 0};
+  o.size = () => { o.W = cv.clientWidth; o.H = cv.clientHeight; cv.width = o.W * dpr; cv.height = o.H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  o.size(); return o;
+}
+function floor(ctx, W, H, gy) {
+  const g = ctx.createLinearGradient(0, gy, 0, H); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,.6)');
+  ctx.fillStyle = g; ctx.fillRect(0, gy, W, H - gy);
+  ctx.strokeStyle = 'rgba(212,255,0,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1;
+  for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(W / 2 + i * W * .05, gy); ctx.lineTo(W / 2 + i * W * .2, H); ctx.stroke(); }
+  // spotlight
+  const sp = ctx.createRadialGradient(W / 2, gy, 4, W / 2, gy, W * .5); sp.addColorStop(0, 'rgba(255,255,255,.18)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = sp; ctx.fillRect(0, 0, W, H);
+}
+function shadow(ctx, x, gy, s) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.ellipse(x, gy + 2, s * .22, s * .035, 0, 0, Math.PI * 2); ctx.fill(); }
+
+/* ---------- intro ---------- */
+function intro() {
+  cancelAnimationFrame(raf);
+  app.innerHTML = `<div class="k">A ${TIME}-SECOND GAME, MADE FOR NIKE · FROM YASMINE AT FWZ</div>
+  <h1>The combo<br><span>drop</span></h1>
+  <div class="hero-intro"><canvas id="iv"></canvas></div>
+  <p>Fresh sneakers. One arena. One rival. Hit the combos before the clock runs out and unlock the line every fighter lives by.</p>
+  <div class="how">${[1, 2, 3, 4].map(k => `<div><b>${MOVES[k].ico}</b>${MOVES[k].name}</div>`).join('')}</div>
+  <button class="btn" id="go">Step into the ring</button>`;
+  document.getElementById('go').onclick = play;
+  const st = stage(document.getElementById('iv'));
+  const a = fighter('#0b0b0b', '#ffffff', '#ffffff', '#d4ff00'), b = fighter('#0b0b0b', '#ff3b30', '#2a2a2a', '#ff3b30');
+  const seq = ['jab', 'cross', 'high', 'low']; let i = 0, tNext = .7, last = performance.now();
+  const loop = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    for (const f of [a, b]) f.t += dt / f.dur;
+    tNext -= dt; if (tNext <= 0) { setPose(a, seq[i++ % 4], .32); setTimeout(() => setPose(b, 'hit', .3), 90); tNext = .8; }
+    const {ctx, W, H} = st; ctx.clearRect(0, 0, W, H);
+    const gy = H * .86, s = H * .62;
+    floor(ctx, W, H, gy); shadow(ctx, W * .38, gy, s); shadow(ctx, W * .64, gy, s);
+    drawFighter(ctx, b, W * .64, gy - s * .5, s, -1, now); drawFighter(ctx, a, W * .38, gy - s * .5, s, 1, now);
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+}
+
+/* ---------- the fight ---------- */
+function play() {
+  cancelAnimationFrame(raf);
+  app.innerHTML = `<div class="hud"><span class="k">THE COMBO DROP</span><span class="clock" id="clk">${TIME}</span></div>
+  <div class="line" id="ln"></div>
+  <div class="arena"><canvas id="cv" aria-label="The fight"></canvas></div>
+  <div class="combo" id="cb" aria-live="polite"></div>
+  <div class="pad">${[1, 2, 3, 4].map(k => `<button data-k="${k}" aria-label="${MOVES[k].name}"><b>${MOVES[k].ico}</b>${MOVES[k].name}</button>`).join('')}</div>`;
+  const st = stage(document.getElementById('cv')); addEventListener('resize', st.size);
+  const me = fighter('#0b0b0b', '#ffffff', '#ffffff', '#d4ff00'), rv = fighter('#0b0b0b', '#ff3b30', '#2a2a2a', '#ff3b30');
+  let got = 0, left = TIME, over = false, combo = [], pos = 0, hp = 1, shake = 0, flash = 0, combos = 0;
+  const sparks = [], trails = [];
+  const newCombo = () => { combo = Array.from({length: COMBO_LEN}, () => 1 + Math.floor(Math.random() * 4)); pos = 0; drawCombo(); };
+  const drawCombo = () => { document.getElementById('cb').innerHTML = combo.map((k, i) => `<div class="chip ${i < pos ? 'done' : i === pos ? 'now' : ''}">${MOVES[k].ico}<i>${MOVES[k].name.split(' ')[0][0]}${MOVES[k].name.includes('KICK') ? 'K' : 'P'}</i></div>`).join(''); };
+  const drawLine = () => { let n = 0, out = '', rest = '';
+    for (const c of LINE) { if (c === ' ') { (n < got ? out += ' ' : rest += ' '); continue; } if (n < got) out += c; else rest += '•'; n++; }
+    document.getElementById('ln').innerHTML = `<span>${out}</span><span class="ghost">${rest}</span>`; };
+  drawLine(); newCombo();
+  const burst = (x, y, col, n, sp = 1) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = (80 + Math.random() * 220) * sp; sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, t: .4, col}); } };
+  function press(k, btn) {
+    if (over) return;
+    if (btn) { btn.classList.add('hit'); setTimeout(() => btn.classList.remove('hit'), 90); }
+    const {W, H} = st, gy = H * .86, s = H * .52;
+    if (k === combo[pos]) {
+      setPose(me, MOVES[k].pose, .26);
+      const kick = k >= 3;
+      if (kick) trails.push({t: .25, hi: k === 4});
+      setTimeout(() => { if (over && hp <= 0) return; setPose(rv, 'hit', .28); const hy = k === 3 ? gy - s * .25 : k === 4 ? gy - s * .78 : gy - s * .97;
+        burst(W * .6, hy, kick ? '#d4ff00' : '#fff', 10); shake = .5; }, 60);
+      pos++; drawCombo();
+      if (pos >= combo.length) {
+        combos++; got = Math.min(NEED, got + PER_COMBO); hp = Math.max(0, 1 - got / NEED); drawLine();
+        toast(['COMBO!', 'CLEAN!', 'NO MERCY', 'TOO FRESH', 'LACED.'][combos % 5]); flash = 1;
+        if (got >= NEED) { finish(true); return; }
+        setTimeout(newCombo, 160);
+      }
+    } else {
+      pos = 0; drawCombo(); const cb = document.getElementById('cb'); cb.classList.remove('miss'); void cb.offsetWidth; cb.classList.add('miss');
+      setPose(rv, 'cross', .26); setTimeout(() => { setPose(me, 'hit', .28); burst(W * .42, gy - s * .97, '#ff3b30', 8); shake = .7; }, 60);
+      toast('BLOCKED. AGAIN.');
+    }
+  }
+  document.querySelectorAll('.pad button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); press(+b.dataset.k, b); }));
+  addEventListener('keydown', function kd(e) { if (!document.getElementById('cv')) return removeEventListener('keydown', kd); if ('1234'.includes(e.key)) press(+e.key, document.querySelector(`.pad button[data-k="${e.key}"]`)); });
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+    for (const f of [me, rv]) f.t += dt / f.dur;
+    if (!over) { left -= dt; document.getElementById('clk').textContent = Math.max(0, Math.ceil(left)); if (left <= 0) finish(false); }
+    if (over && rv.ko < 1 && hp <= 0) rv.ko = Math.min(1, rv.ko + dt * 3);
+    shake = Math.max(0, shake - dt * 3); flash = Math.max(0, flash - dt * 3);
+    for (const p of sparks) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.t -= dt; }
+    for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].t <= 0) sparks.splice(i, 1);
+    for (const t of trails) t.t -= dt; for (let i = trails.length - 1; i >= 0; i--) if (trails[i].t <= 0) trails.splice(i, 1);
+    const {ctx, W, H} = st; const gy = H * .86, s = H * .52;
+    ctx.clearRect(0, 0, W, H); ctx.save(); if (shake) ctx.translate((Math.random() - .5) * 8 * shake, (Math.random() - .5) * 6 * shake);
+    floor(ctx, W, H, gy);
+    // health bars
+    const bar = (x, w, v, col, right) => { ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, 12, w, 12); ctx.fillStyle = col; const vw = w * v; ctx.fillRect(right ? x + w - vw : x, 12, vw, 12); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.strokeRect(x, 12, w, 12); };
+    bar(12, W * .4, 1, '#d4ff00', false); bar(W - 12 - W * .4, W * .4, hp, '#ff3b30', true);
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.round(W * .03)}px Inter,sans-serif`; ctx.textAlign = 'left'; ctx.fillText('YOU', 12, 40); ctx.textAlign = 'right'; ctx.fillText('RIVAL', W - 12, 40);
+    shadow(ctx, W * .4, gy, s); shadow(ctx, W * .62, gy, s);
+    for (const t of trails) { ctx.strokeStyle = `rgba(212,255,0,${t.t * 2.4})`; ctx.lineWidth = s * .05; ctx.lineCap = 'round'; ctx.beginPath();
+      if (t.hi) ctx.arc(W * .4, gy - s * .45, s * .42, -Math.PI * .45, Math.PI * .05); else ctx.arc(W * .4, gy - s * .2, s * .36, -Math.PI * .05, Math.PI * .25); ctx.stroke(); }
+    drawFighter(ctx, rv, W * .62, gy - s * .5, s, -1, now);
+    drawFighter(ctx, me, W * .4, gy - s * .5, s, 1, now);
+    for (const p of sparks) { ctx.globalAlpha = Math.min(1, p.t * 3); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = 1;
+    if (flash) { ctx.fillStyle = `rgba(212,255,0,${flash * .12})`; ctx.fillRect(0, 0, W, H); }
+    if (over && hp <= 0) { ctx.fillStyle = '#d4ff00'; ctx.font = `400 ${Math.round(W * .16)}px Anton,sans-serif`; ctx.textAlign = 'center'; ctx.fillText('K.O.', W * .7, H * .4); }
+    ctx.restore();
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+
+  function finish(won) {
+    over = true; got = NEED; hp = 0; drawLine(); setPose(me, 'win', .4); setPose(rv, 'hit', .2);
+    document.querySelectorAll('.pad button').forEach(b => b.disabled = true);
+    document.getElementById('cb').innerHTML = '';
+    setTimeout(() => {
+      app.querySelector('.pad').insertAdjacentHTML('afterend', `<div class="reveal"><div class="k">${won ? 'K.O. IN ' + Math.round(TIME - left) + ' SECONDS · ' + combos + ' COMBOS' : 'TIME! THE ROUND IS YOURS ANYWAY'}</div>
+      <div class="big">${LINE}</div><p class="muted" style="margin:6px 0 0">That's the line every Qabda fighter lives by. Now meet them.</p>
+      <button class="btn" id="nx">Meet Qabda</button></div>`);
+      document.getElementById('nx').onclick = qabda;
+      document.querySelector('.reveal').scrollIntoView({behavior: 'smooth', block: 'center'});
+    }, 700);
+  }
+}
+
+/* ---------- Qabda pitch ---------- */
+function qabda() {
+  cancelAnimationFrame(raf);
+  const pics = ['img/ess-final.jpg', 'img/ess_champs.jpg', 'img/ess-win.jpg', 'img/ess_crowd.jpg', 'img/ess-stage.jpg', 'img/ess_fans.jpg', 'img/ess-hall.jpg'];
+  app.innerHTML = `<div class="q">
+  <div class="qhero"><div class="in">
+   <div class="k">QABDA · BY FWZ</div>
+   <h2>The fist knows the way.<br><span>So do your sneakers.</span></h2>
+   <p style="margin:0;color:#d4d4d4">Qabda is MENA's first fighting games initiative of its kind, built for everyone from casual gamers to professional players. Tekken 8 is one of its six titles.</p>
+  </div></div>
+  <div class="p">
+   <h3>Season 1 · 2026</h3>
+   <div class="qstats">
+    <div class="qstat"><b>860+</b><span>tournament players</span></div>
+    <div class="qstat"><b>1K+</b><span>at the finale</span></div>
+    <div class="qstat"><b>6.2M+</b><span>views</span></div>
+    <div class="qstat"><b>12</b><span>tour stops in 4 months</span></div>
+   </div>
+   <div class="tags"><span class="hot">Tekken 8</span><span>Street Fighter 6</span><span>Mortal Kombat 1</span><span>2XKO</span><span>Fatal Fury</span><span>Brawlhalla Mobile</span></div>
+   <div class="s2"><b>Season 2 · 2027.</b> Online qualifiers across Egypt, KSA and UAE. The winners meet at an offline finale in Egypt.</div>
+  </div>
+  <h3 class="p" style="margin-bottom:8px">Inside FWZ's arenas</h3>
+  <div class="strip" aria-label="Photos from FWZ events">${pics.map(p => `<img src="${p}" alt="An FWZ event" loading="lazy" onerror="this.remove()">`).join('')}</div>
+  <div class="p">
+   <h3>Three ways Nike can step into the ring</h3>
+   <div class="idea"><b>Dress the fighters.</b> Players and casters in Nike, on stage and on stream.</div>
+   <div class="idea"><b>Own the arena.</b> A Nike arena for the Season 2 finale, the real-life version of the one in Tekken 8.</div>
+   <div class="idea"><b>Drop it at the finale.</b> A sneaker moment for the fans who showed up.</div>
+   <div class="cta"><div style="font:800 12px Inter,sans-serif;letter-spacing:1px">YOUR MOVE</div><b>Reply "FIST" to my email and I'll send you the full Qabda 2027 plan for Nike.</b></div>
+   <div class="sig"><b>Yasmine Mokhtar</b>, Business Development Manager, FWZ<br>yasmine.mokhtar@fwz.gg <button class="copy" id="cp">Copy email</button></div>
+   <p class="note">Photos from FWZ events. Figures from Qabda Season 1 (2026).</p>
+  </div></div>`;
+  document.getElementById('cp').onclick = async () => { try { await navigator.clipboard.writeText('yasmine.mokhtar@fwz.gg'); toast('EMAIL COPIED'); } catch (e) { toast('yasmine.mokhtar@fwz.gg'); } };
+  scrollTo(0, 0);
+}
+intro();
+}
+</script>
+</body>
+</html>
