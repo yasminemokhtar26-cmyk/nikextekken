@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: short, hard, confident, like a sneaker drop poster. Fighter energy, no fluff.
-   IDEA: a training gauntlet in fresh sneakers. Bags swing in from both sides: kick the orange ones, duck the heavy ones, unlock Qabda's line "THE FIST KNOWS THE WAY".
+   IDEA: a training gauntlet in fresh sneakers. Bags swing in from both sides: kick the orange ones, duck the heavy ones, unlock "WITNESS THE MIGHT OF THE UNDISPUTED CHAMPION".
    PICTURE: a real ESS arena photo, darkened, with two silhouette fighters rim-lit on stage; orange-soled sneakers glow.
    COLOUR and TYPE: Qabda orange (#fe6c04), black and white; steel grey for the rival. Anton for headlines, Inter for text.
    LAYOUT: one phone column: intro, 15-second round with three big buttons, reveal, Qabda page. */
@@ -32,7 +32,7 @@ h1 span{color:var(--volt)}
 .hero-intro canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .clock{font:400 34px Anton,sans-serif;color:var(--volt);line-height:1}
-.line{min-height:52px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:center;font:400 clamp(20px,6.4vw,28px) Anton,sans-serif;letter-spacing:2px;color:var(--volt);white-space:nowrap;padding:4px 8px}
+.line{min-height:52px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;justify-content:center;font:400 clamp(17px,5vw,22px)/1.25 Anton,sans-serif;letter-spacing:1.5px;color:var(--volt);text-align:center;padding:6px 10px}
 .line .ghost{color:#3a3a3a}
 .arena{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:url(https://fwz.gg/wp-content/uploads/html-page-publisher/qabda-27/img/play_stage.jpg) center 30%/cover,#000 url(img/ess-purple.jpg) center 30%/cover}
 .arena::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.35) 45%,rgba(0,0,0,.85));z-index:0}
@@ -55,7 +55,7 @@ h1 span{color:var(--volt)}
 .pad3 button[data-a="L"] b{transform:scaleX(-1)}
 .pad3 button:active,.pad3 button.hit{background:var(--volt);color:#000;border-color:var(--volt)}
 .reveal{text-align:center;margin-top:16px}
-.reveal .big{white-space:nowrap;font:400 clamp(24px,7.6vw,34px)/1.1 Anton,sans-serif;color:var(--volt);letter-spacing:1px}
+.reveal .big{font:400 clamp(30px,9vw,40px)/1.02 Anton,sans-serif;text-wrap:balance;color:var(--volt);letter-spacing:1px}
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--volt);color:#000;padding:8px 16px;border-radius:10px;font:400 18px Anton,sans-serif;letter-spacing:1px;opacity:0;transition:opacity .15s;pointer-events:none;z-index:9;white-space:nowrap}
 .toast.on{opacity:1}
 /* Qabda page */
@@ -94,7 +94,7 @@ h1 span{color:var(--volt)}
 document.addEventListener('dblclick', e => e.preventDefault(), {passive: false});
 document.addEventListener('gesturestart', e => e.preventDefault(), {passive: false});
 {
-const LINE = 'THE FIST KNOWS THE WAY';
+const LINE = 'WITNESS THE MIGHT OF THE UNDISPUTED CHAMPION';
 const NEED = [...LINE].filter(c => c !== ' ').length;
 const TIME = 15;
 const MOVES = {1: {ico: '👊', name: 'LEFT PUNCH', pose: 'jab'}, 2: {ico: '👊', name: 'RIGHT PUNCH', pose: 'cross'}, 3: {ico: '👟', name: 'LOW KICK', pose: 'low'}, 4: {ico: '👟', name: 'HIGH KICK', pose: 'high'}};
@@ -285,7 +285,7 @@ function intro() {
   app.innerHTML = `<div class="k">A ${TIME}-SECOND GAME, MADE FOR NIKE · FROM YASMINE AT FWZ</div>
   <h1>The bag<br><span>gauntlet</span></h1>
   <div class="hero-intro"><canvas id="iv"></canvas></div>
-  <p>Fresh sneakers, one arena, bags swinging in from both sides. Kick the orange ones. Duck the heavy ones. Unlock the line every fighter lives by.</p>
+  <p>Fresh sneakers, one arena, bags swinging in from both sides. Kick the orange ones. Duck the heavy ones. Unlock the champion's line.</p>
   <div class="how"><div><b>👟</b>KICK LEFT</div><div><b>🟠</b>KICK THESE</div><div><b>⬇️</b>DUCK THE HEAVY ONES</div><div><b>👟</b>KICK RIGHT</div></div>
   <button class="btn" id="go">Step into the ring</button>`;
   document.getElementById('go').onclick = play;
@@ -301,15 +301,15 @@ function play() {
   <div class="pad3"><button data-a="L" aria-label="Kick left"><b>👟</b>◀ KICK</button><button data-a="D" aria-label="Duck"><b>⬇️</b>DUCK</button><button data-a="R" aria-label="Kick right"><b>👟</b>KICK ▶</button></div>`;
   let got = 0, left = TIME, over = false, streak = 0;
   const drawLine = () => { let n = 0, out = '', rest = '';
-    for (const c of LINE) { if (c === ' ') { (n < got ? out += ' ' : rest += ' '); continue; } if (n < got) out += c; else rest += '•'; n++; }
-    document.getElementById('ln').innerHTML = `<span>${out}</span><span class="ghost">${rest}</span>`; };
+    for (const c of LINE) { if (c === ' ') { out += ' '; continue; } out += n < got ? c : '<span class="ghost">•</span>'; n++; }
+    document.getElementById('ln').innerHTML = out; };
   drawLine();
   const G = scene(document.getElementById('cv'), {overlay: (ctx, W, H) => {
     if (over) { ctx.fillStyle = '#fe6c04'; ctx.font = `400 ${Math.round(W * .11)}px Anton,sans-serif`; ctx.textAlign = 'right'; ctx.fillText('ROUND!', W - 16, H * .2); }
   }});
   const t0 = performance.now();
   const tick = setInterval(() => { if (over) return clearInterval(tick); left = TIME - (performance.now() - t0) / 1000; document.getElementById('clk').textContent = Math.max(0, Math.ceil(left)); if (left <= 0) finish(false); }, 100);
-  G.onHit = kind => { streak++; got = Math.min(NEED, got + (kind === 'dodge' ? 3 : 4)); drawLine(); toast(kind === 'dodge' ? 'SLIPPED IT' : ['CLEAN!', 'TOO FRESH', 'LACED.', 'NO MERCY', 'BANG!'][streak % 5]); if (got >= NEED) finish(true); };
+  G.onHit = kind => { streak++; got = Math.min(NEED, got + (kind === 'dodge' ? Math.ceil(NEED / 6) : Math.ceil(NEED / 5))); drawLine(); toast(kind === 'dodge' ? 'SLIPPED IT' : ['CLEAN!', 'TOO FRESH', 'LACED.', 'NO MERCY', 'BANG!'][streak % 5]); if (got >= NEED) finish(true); };
   G.onHurt = kind => { streak = 0; toast(kind === 'kick' ? 'THAT ONE’S STEEL. DUCK IT.' : kind === 'heavy' ? 'DUCK!' : 'TOO SLOW'); };
   const act = a => { if (over) return; if (a === 'D') G.duckNow(); else G.kick(a === 'L' ? -1 : 1); };
   document.querySelectorAll('.pad3 button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90); act(b.dataset.a); }));
@@ -319,7 +319,7 @@ function play() {
     document.querySelectorAll('.pad3 button').forEach(b => b.disabled = true);
     setTimeout(() => {
       app.querySelector('.pad3').insertAdjacentHTML('afterend', `<div class="reveal"><div class="k">${won ? 'CLEARED IN ' + Math.round(TIME - Math.max(0, left)) + ' SECONDS · ' + G.hits + ' BAGS DOWN' : 'TIME! ' + G.hits + ' BAGS DOWN'}</div>
-      <div class="big">${LINE}</div><p class="muted" style="margin:6px 0 0">That's the line every Qabda fighter lives by. Now meet them.</p>
+      <div class="big">${LINE}</div><p class="muted" style="margin:6px 0 0">Now get ready for the next battle.</p>
       <button class="btn" id="nx">Meet Qabda</button></div>`);
       document.getElementById('nx').onclick = qabda;
       document.querySelector('.reveal').scrollIntoView({behavior: 'smooth', block: 'center'});
